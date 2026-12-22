@@ -2,466 +2,376 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AETHER // 8-Book Strategy &amp; Philosophy Compass</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether-Omnis // 8-Book Compass</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    :root {
+      --bg: #07090e;
+      --surface: #0f1420;
+      --surface-2: #151c2d;
+      --line: #232d45;
+      --ink: #eef2ff;
+      --muted: #9aa7c2;
+      --accent: #5eead4;
+      --gold: #f5b942;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #06080f;
-      color: #f1f5f9;
-      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(94, 234, 212, 0.08), transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(245, 185, 66, 0.07), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
       padding: 16px;
-      display: flex;
-      justify-content: center;
     }
-    .app {
-      width: 100%;
-      max-width: 960px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .wrap { max-width: 1020px; margin: 0 auto; display: grid; gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
     }
-    header {
-      background: #0d121f;
-      border: 1px solid #1e293b;
-      border-radius: 18px;
-      padding: 16px 20px;
+    .top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 10px;
     }
-    h1 { font-size: 1.2rem; color: #f8fafc; letter-spacing: 0.4px; }
-    .sub { font-size: 0.8rem; color: #94a3b8; margin-top: 3px; }
-    .badge {
-      font-size: 0.7rem;
+    h1 { font-size: 1.25rem; letter-spacing: 0.02em; }
+    .sub { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+    .tag {
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 5px 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      background: rgba(94, 234, 212, 0.08);
+      padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      white-space: nowrap;
     }
-    .scenario-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+    h2 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
     }
-    .scene-btn {
-      background: #131a2b;
-      color: #e2e8f0;
-      border: 1px solid #26314a;
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      font: inherit;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 8px 13px;
-      font-size: 0.76rem;
+      padding: 7px 12px;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
     }
-    .scene-btn:hover { border-color: #38bdf8; }
-    .scene-btn.active {
-      border-color: #a78bfa;
-      background: rgba(139, 92, 246, 0.22);
-      color: #fff;
+    button.active {
+      border-color: var(--accent);
+      background: rgba(94, 234, 212, 0.14);
+      color: #ffffff;
     }
-    .scene-btn.random {
+    button.alt {
       border-style: dashed;
-      border-color: #fbbf24;
-      color: #fcd34d;
+      border-color: rgba(245, 185, 66, 0.65);
+      color: var(--gold);
     }
-    .grid {
+    .layout {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 14px;
     }
-    .card {
-      background: #0d121f;
-      border: 1px solid #1e293b;
-      border-radius: 18px;
-      padding: 16px;
-    }
-    .card h2 {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-    }
-    canvas {
-      width: 100%;
-      height: 310px;
-      background: #080b14;
-      border: 1px solid #1e293b;
+    .radar-box {
+      background: #090d16;
+      border: 1px solid var(--line);
       border-radius: 12px;
-      display: block;
+      padding: 8px;
+      display: flex;
+      justify-content: center;
     }
-    .book-grid {
+    canvas#radar { width: 100%; max-width: 420px; height: 300px; display: block; }
+    .books {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 8px;
     }
-    @media (max-width: 520px) { .book-grid { grid-template-columns: 1fr; } }
-    .book-btn {
-      background: #131a2b;
-      color: #cbd5e1;
-      border: 1px solid #26314a;
+    .book-card {
       border-radius: 12px;
       padding: 10px 12px;
       text-align: left;
-      cursor: pointer;
-      transition: transform 0.12s, border-color 0.15s;
-    }
-    .book-btn:hover { border-color: #60a5fa; }
-    .book-btn.active {
-      border-color: var(--c, #38bdf8);
-      background: rgba(56, 189, 248, 0.14);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-    .book-btn .num { font-size: 0.66rem; color: var(--c, #7dd3fc); font-weight: 800; letter-spacing: 0.6px; }
-    .book-btn .title { font-size: 0.82rem; font-weight: 700; margin: 2px 0; line-height: 1.25; }
-    .book-btn .author { font-size: 0.72rem; color: #94a3b8; }
-
-    .sliders {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px 16px;
-      margin-top: 8px;
+      gap: 2px;
     }
-    .s-row label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      color: #cbd5e1;
-      margin-bottom: 3px;
-      font-weight: 600;
-    }
-    input[type="range"] { width: 100%; accent-color: #38bdf8; }
-
+    .book-card .k { font-size: 0.68rem; color: var(--accent); font-weight: 700; }
+    .book-card .t { font-size: 0.84rem; font-weight: 700; }
+    .book-card .a { font-size: 0.75rem; color: var(--muted); }
     .banner {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(139, 92, 246, 0.12));
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 10px;
     }
-    .banner-title { font-size: 1.1rem; font-weight: 800; color: #fff; }
-    .banner-author { font-size: 0.8rem; color: #93c5fd; font-weight: 600; }
-    .scene-note {
-      font-size: 0.82rem;
-      color: #e2e8f0;
-      background: #080b14;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
+    .banner-title { font-size: 1.08rem; font-weight: 800; }
+    .banner-author { font-size: 0.86rem; color: var(--gold); }
+    .note {
+      background: #090d16;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
     }
-    .readout-grid {
+    .pillars {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
     }
-    .box {
-      background: #080b14;
-      border: 1px solid #1e293b;
-      border-left: 3px solid var(--c, #38bdf8);
-      border-radius: 12px;
-      padding: 12px 14px;
+    .pillar {
+      background: #090d16;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
     }
-    .box-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--c, #7dd3fc);
-      font-weight: 800;
-      margin-bottom: 6px;
+    .pillar.warn { border-left-color: var(--rose); }
+    .pillar strong { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+    .boundary {
+      margin-top: 10px;
+      background: rgba(245, 185, 66, 0.08);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
     }
-    .box-text { font-size: 0.86rem; line-height: 1.5; color: #e2e8f0; }
-
-    .boundary-box {
-      margin-top: 12px;
-      background: rgba(251, 191, 36, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      border-radius: 12px;
-      padding: 12px 14px;
+    .boundary strong { color: var(--gold); }
+    .sliders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px 14px;
     }
-    .boundary-box .box-label { color: #fcd34d; }
-    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .pill {
-      background: #131a2b;
-      border: 1px solid #26314a;
-      color: #e2e8f0;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .pill:hover { border-color: #a78bfa; }
+    .slider label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; }
+    .slider input { width: 100%; accent-color: var(--accent); }
+    #statusBar { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
+  <main class="wrap">
+    <section class="card top">
       <div>
         <h1>8-Book Strategy &amp; Philosophy Compass</h1>
-        <div class="sub">Human nature, empirical boundaries, power, persuasion, and how to live with clarity.</div>
+        <p class="sub">Interactive lenses, empirical boundaries, and live balance radar.</p>
       </div>
-      <span class="badge">SCENARIO MATCHER + RADAR</span>
-    </header>
+      <span class="tag" id="buildStamp">v3 · Verified Offline</span>
+    </section>
 
-    <div class="card">
-      <h2>Scenario Matcher — Pick What You Face Right Now</h2>
-      <div class="scenario-bar" id="scenarioBar"></div>
-    </div>
+    <section class="card">
+      <h2>Scenario Matcher</h2>
+      <div class="row" id="scenarioRow"></div>
+    </section>
 
-    <div class="grid">
+    <section class="layout">
       <div class="card">
-        <h2>Philosophical Radar Map</h2>
-        <canvas id="radar"></canvas>
-        <div class="preset-row">
-          <button type="button" class="pill" data-preset="balanced">Balanced Life</button>
-          <button type="button" class="pill" data-preset="observer">Cold Observer</button>
-          <button type="button" class="pill" data-preset="leader">Statecraft Leader</button>
-          <button type="button" class="pill" data-preset="free">Inner Freedom</button>
-        </div>
+        <h2>Radar Balance</h2>
+        <div class="radar-box"><canvas id="radar" width="420" height="300"></canvas></div>
+        <div class="row" style="margin-top:10px" id="presetRow"></div>
       </div>
 
       <div class="card">
-        <h2>Choose a Book Lens (1–8)</h2>
-        <div class="book-grid" id="bookGrid"></div>
+        <h2>Book Lenses (1–8)</h2>
+        <div class="books" id="bookRow"></div>
       </div>
-    </div>
+    </section>
 
-    <div class="card">
+    <section class="card">
       <div class="banner">
-        <div>
-          <div class="banner-title" id="bTitle"></div>
-          <div class="banner-author" id="bAuthor"></div>
-        </div>
-        <div class="badge" id="bTheme"></div>
+        <div class="banner-title" id="activeTitle">Loading…</div>
+        <div class="banner-author" id="activeAuthor"></div>
       </div>
-
-      <div class="scene-note" id="sceneNote">Active lens: Manual selection — pick a scenario above to match a real-world situation.</div>
-
-      <div class="readout-grid">
-        <div class="box" style="--c:#38bdf8">
-          <div class="box-label">How to Live in This World</div>
-          <div class="box-text" id="bLive"></div>
-        </div>
-        <div class="box" style="--c:#34d399">
-          <div class="box-label">What You Should Do</div>
-          <div class="box-text" id="bDo"></div>
-        </div>
-        <div class="box" style="--c:#fb7185">
-          <div class="box-label">What You Should Not Do</div>
-          <div class="box-text" id="bDont"></div>
-        </div>
-        <div class="box" style="--c:#a78bfa">
-          <div class="box-label">Core Psychological Insight</div>
-          <div class="box-text" id="bPsych"></div>
-        </div>
+      <div class="note" id="activeNote"></div>
+      <div class="pillars">
+        <div class="pillar"><strong>How to Live</strong><span id="pLive"></span></div>
+        <div class="pillar"><strong>Do This</strong><span id="pDo"></span></div>
+        <div class="pillar warn"><strong>Avoid This</strong><span id="pAvoid"></span></div>
+        <div class="pillar"><strong>Core Insight</strong><span id="pInsight"></span></div>
       </div>
+      <div class="boundary"><strong>Empirical Boundary:</strong> <span id="pBoundary"></span></div>
+    </section>
 
-      <div class="boundary-box">
-        <div class="box-label">Empirical Boundary (What Can Actually Be Known vs. Assumed)</div>
-        <div class="box-text" id="bBoundary"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Calibrate Your 8-Axis Balance</h2>
-      <div class="sliders" id="sliderGrid"></div>
-    </div>
-  </div>
+    <section class="card">
+      <h2>8-Axis Calibration</h2>
+      <div class="sliders" id="sliderRow"></div>
+      <div id="statusBar">Ready.</div>
+    </section>
+  </main>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'eight_books_radar_v2';
-
       const BOOKS = [
-        {
-          id: 'psycho', short: 'Red Flags', num: 'BOOK 01', color: '#fb7185',
-          title: 'Talking with Psychopaths and Savages Beyond Evil',
-          author: 'Christopher Berry-Dee',
-          theme: 'Threat Awareness',
-          live: 'Recognize that extreme manipulation often hides behind charm, calm voices, and manufactured victimhood.',
-          doThis: 'Verify repeated actions over time instead of trusting smooth promises or emotional stories.',
-          avoid: 'Do not assume everyone shares your conscience, empathy, or sense of fairness.',
-          psych: 'Pattern consistency reveals character far faster than first impressions.',
-          boundary: 'You cannot diagnose someone’s brain from a single glance or conversation. Empirical boundary: judge observable behavior, broken promises, and boundary violations—not labels.'
-        },
-        {
-          id: 'persuasion', short: 'Persuasion', num: 'BOOK 02', color: '#fbbf24',
-          title: 'The Art of Persuasion',
-          author: 'Bob Burg',
-          theme: 'Ethical Influence',
-          live: 'Lasting influence comes from making the other person feel respected, understood, and genuinely helped.',
-          doThis: 'Listen first, frame proposals around shared benefit, and keep your word every single time.',
-          avoid: 'Do not pressure people with tricks—short-term compliance breeds long-term resentment.',
-          psych: 'People say yes when they feel safe and aligned with their own goals.',
-          boundary: 'Persuasion is never mind control. Empirical boundary: you can shape clarity and trust, but another person’s free choice always remains outside your direct control.'
-        },
-        {
-          id: 'nature', short: 'Human Nature', num: 'BOOK 03', color: '#38bdf8',
-          title: 'The Laws of Human Nature',
-          author: 'Robert Greene',
-          theme: 'Self & Social Awareness',
-          live: 'Look beneath surface anger or pride—most reactions come from insecurity, fear, or a need to feel important.',
-          doThis: 'Step back from your own ego before judging others; notice patterns across moods and situations.',
-          avoid: 'Do not take every outburst personally or assume people always act purely logically.',
-          psych: 'Emotional triggers act like magnifying glasses for hidden motives.',
-          boundary: 'You can observe patterns, never read minds with 100% certainty. Empirical boundary: treat your hypotheses about motives as testable guesses, not absolute facts.'
-        },
-        {
-          id: 'courage', short: 'Disliked', num: 'BOOK 04', color: '#34d399',
-          title: 'The Courage to Be Disliked',
-          author: 'Ichiro Kishimi & Fumitake Koga',
-          theme: 'Inner Freedom',
-          live: 'Separate your tasks from other people’s tasks—how they judge you is their task, not yours.',
-          doThis: 'Choose your actions by your own values and live in the present moment without begging for approval.',
-          avoid: 'Do not trap yourself in past labels or shrink your goals just to keep everyone comfortable.',
-          psych: 'Fear of disapproval silently controls far more decisions than external force does.',
-          boundary: 'Empirical boundary: you own your choices, honesty, and effort; you do not own other people’s opinions, gossip, or approval.'
-        },
-        {
-          id: 'power', short: '48 Laws', num: 'BOOK 05', color: '#a78bfa',
-          title: 'The 48 Laws of Power',
-          author: 'Robert Greene',
-          theme: 'Strategic Leverage',
-          live: 'Power dynamics exist in every room—learn to read leverage calmly so you are neither naive nor reckless.',
-          doThis: 'Speak deliberately, keep plans quiet until ready, and build real competence that speaks for itself.',
-          avoid: 'Do not brag early, react impulsively to bait, or make enemies over trivial pride.',
-          psych: 'Silence and restraint create space for others to reveal what they truly want.',
-          boundary: 'Power without ethics collapses into isolation. Empirical boundary: measure strategy by whether it builds durable trust and capability, not just temporary control.'
-        },
-        {
-          id: 'war', short: 'Art of War', num: 'BOOK 06', color: '#60a5fa',
-          title: 'The Art of War',
-          author: 'Sun Tzu',
-          theme: 'Tactical Clarity',
-          live: 'The highest skill is winning before a conflict even begins—through preparation, timing, and positioning.',
-          doThis: 'Know your strengths, know the terrain, and conserve energy for battles that actually matter.',
-          avoid: 'Do not fight out of anger or jump into contests where the timing is stacked against you.',
-          psych: 'Calm preparation outperforms frantic effort almost every time.',
-          boundary: 'Strategy depends on real information. Empirical boundary: separate verified facts on the ground from wishful thinking or rumors.'
-        },
-        {
-          id: 'chanakya', short: 'Chanakya', num: 'BOOK 07', color: '#f59e0b',
-          title: 'Chanakya Niti',
-          author: 'Chanakya (Kautilya)',
-          theme: 'Pragmatic Wisdom',
-          live: 'Balance sharp worldly realism with discipline, loyal alliances, and continuous self-improvement.',
-          doThis: 'Keep your true intentions guarded, choose wise company, and test friendships in tough moments.',
-          avoid: 'Do not share secrets carelessly or trust flattery without seeing real loyalty.',
-          psych: 'Prudence protects good intentions from being exploited.',
-          boundary: 'Empirical boundary: wisdom means testing claims against results and character over time—never blind cynicism and never blind trust.'
-        },
-        {
-          id: 'prince', short: 'The Prince', num: 'BOOK 08', color: '#c084fc',
-          title: 'The Prince',
-          author: 'Niccolò Machiavelli',
-          theme: 'Realpolitik & Leadership',
-          live: 'See the world as it actually operates—not only as you wish it to be—while leading decisively under pressure.',
-          doThis: 'Build systems that hold together even when luck turns, and earn respect through reliability and firmness.',
-          avoid: 'Do not rely solely on luck, empty promises, or hoping everyone else will always play fair.',
-          psych: 'Stability comes from clear rules, fair accountability, and steady resolve.',
-          boundary: 'Empirical boundary: realpolitik describes power under uncertainty; it does not excuse cruelty. Durable leadership pairs realism with legitimacy.'
-        }
+        { short: "Red Flags", title: "Talking with Psychopaths and Savages Beyond Evil", author: "Christopher Berry-Dee", live: "Separate charm from consistency; watch how someone treats people with zero leverage.", doIt: "Verify repeated actions over months before extending trust.", avoid: "Assuming everyone shares your conscience or sense of fairness.", insight: "Pattern stability beats speeches.", boundary: "You cannot diagnose a clinical disorder from conversation; track observable boundaries instead." },
+        { short: "Persuasion", title: "The Art of Persuasion", author: "Bob Burg", live: "Influence grows when others feel heard and aligned with mutual value.", doIt: "Ask clear questions, state trade-offs plainly, and honor small commitments.", avoid: "High-pressure tricks that create buyer's remorse.", insight: "Consent lasts longer than compliance.", boundary: "Clarity shapes options, not free will; another person can still say no." },
+        { short: "Human Nature", title: "The Laws of Human Nature", author: "Robert Greene", live: "Treat strong reactions as data about fear, status, or habit.", doIt: "Pause before defending your ego; look for recurring triggers.", avoid: "Reading every comment as a personal attack or mind game.", insight: "Irrationality follows predictable loops.", boundary: "Motives are hypotheses, never proven facts without corroboration." },
+        { short: "Courage", title: "The Courage to Be Disliked", author: "Ichiro Kishimi & Fumitake Koga", live: "Own your effort and honesty; let others own their judgments.", doIt: "Act on principle even when approval is uncertain.", avoid: "Shrinking your life to stay universally liked.", insight: "Freedom requires tolerating friction.", boundary: "You control your response, not public opinion or rumor." },
+        { short: "48 Laws", title: "The 48 Laws of Power", author: "Robert Greene", live: "Notice incentives and silence in every room without turning paranoid.", doIt: "Build real skill first and reveal plans only when ready.", avoid: "Performative boasting or fighting over petty status.", insight: "Restraint preserves optionality.", boundary: "Leverage without ethics erodes coalitions over time." },
+        { short: "Art of War", title: "The Art of War", author: "Sun Tzu", live: "Choose terrain, timing, and energy budgets before engaging.", doIt: "Prepare quietly and walk away from low-value conflicts.", avoid: "Reacting on someone else's clock while exhausted.", insight: "Positioning reduces friction.", boundary: "Plans fail when built on unverified rumors." },
+        { short: "Chanakya", title: "Chanakya Niti", author: "Chanakya (Kautilya)", live: "Pair discipline and prudence with tested alliances.", doIt: "Guard sensitive plans and judge loyalty under stress.", avoid: "Confiding in flattery or ignoring character signals.", insight: "Prudence protects good intent.", boundary: "Skepticism tests claims; permanent cynicism blinds you to allies." },
+        { short: "The Prince", title: "The Prince", author: "Niccolò Machiavelli", live: "Design for reality as it operates, not wishful thinking.", doIt: "Build clear rules, accountability, and steady follow-through.", avoid: "Depending on luck or unverified promises.", insight: "Institutions outlast moods.", boundary: "Realism explains power trade-offs; it does not justify cruelty." }
       ];
 
       const SCENARIOS = [
-        { label: 'Two-faced friend', bookIdx: 0, note: 'Scenario: Someone flatters you to your face while shifting stories behind your back.', vals: [94, 42, 85, 76, 78, 82, 88, 70] },
-        { label: 'Win people over', bookIdx: 1, note: 'Scenario: You need genuine buy-in from teammates, judges, or collaborators.', vals: [52, 96, 78, 74, 68, 72, 75, 64] },
-        { label: 'Decode hidden ego', bookIdx: 2, note: 'Scenario: Someone’s reaction feels disproportionate and you want to read the subtext.', vals: [76, 70, 96, 80, 75, 80, 82, 68] },
-        { label: 'Calm under criticism', bookIdx: 3, note: 'Scenario: Public judgment or harsh feedback is hitting your confidence.', vals: [48, 68, 82, 98, 52, 74, 70, 50] },
-        { label: 'Protect leverage', bookIdx: 4, note: 'Scenario: A room is competitive and you must not reveal your next move too early.', vals: [78, 62, 80, 72, 96, 88, 86, 84] },
-        { label: 'Bad timing / ambush', bookIdx: 5, note: 'Scenario: You are pressured into an argument or rushed deadline with poor prep.', vals: [72, 58, 84, 78, 82, 98, 85, 80] },
-        { label: 'Test loyalty', bookIdx: 6, note: 'Scenario: You are deciding who to trust with plans, money, or leadership.', vals: [84, 66, 86, 76, 84, 86, 98, 82] },
-        { label: 'Lead in a crisis', bookIdx: 7, note: 'Scenario: Rules are breaking down and people look to you for decisive stability.', vals: [76, 72, 82, 74, 88, 92, 88, 98] }
+        { label: "Two-faced ally", book: 0, note: "Mixed signals in public vs. private: anchor on verifiable behavior.", vals: [92, 45, 84, 72, 76, 80, 86, 68] },
+        { label: "Build buy-in", book: 1, note: "Aligning a team or audience: lead with clarity and shared upside.", vals: [50, 95, 76, 72, 65, 70, 72, 64] },
+        { label: "Read the room", book: 2, note: "Disproportionate emotion: separate trigger from intent.", vals: [74, 68, 95, 78, 72, 78, 80, 66] },
+        { label: "Criticism hit", book: 3, note: "Sharp feedback: extract useful facts, release the rest.", vals: [46, 66, 80, 96, 50, 72, 68, 52] },
+        { label: "Protect leverage", book: 4, note: "Competitive room: keep unfinished work private.", vals: [76, 60, 78, 70, 95, 86, 84, 82] },
+        { label: "Bad timing", book: 5, note: "Ambush or rush: delay commitment until facts are checked.", vals: [70, 56, 82, 76, 80, 96, 82, 78] },
+        { label: "Vet trust", book: 6, note: "High-stakes delegation: test reliability in small steps.", vals: [82, 64, 84, 74, 82, 84, 96, 80] },
+        { label: "Crisis call", book: 7, note: "Uncertainty spikes: simplify rules and communicate calmly.", vals: [74, 70, 80, 72, 86, 90, 86, 96] }
       ];
 
       const PRESETS = {
-        balanced: [60, 75, 75, 75, 65, 75, 72, 65],
-        observer: [85, 50, 92, 70, 80, 85, 88, 78],
-        leader: [65, 85, 80, 68, 82, 90, 86, 88],
-        free: [50, 70, 80, 95, 45, 68, 65, 45]
+        Balanced: [65, 75, 75, 75, 65, 75, 72, 68],
+        Observer: [88, 52, 92, 72, 82, 86, 88, 76],
+        Leader:   [68, 86, 80, 70, 84, 90, 86, 90],
+        Freedom:  [52, 72, 82, 96, 48, 70, 66, 50]
       };
 
-      let activeIdx = 0;
-      let activeSceneIdx = -1;
-      let values = [55, 70, 75, 72, 65, 78, 70, 60];
+      const STORAGE_KEY = "aether_8book_compass_v3";
+      let activeBook = 0;
+      let activeScenario = -1;
+      let vals = PRESETS.Balanced.slice();
 
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        if (Array.isArray(saved) && saved.length === 8) {
-          values = saved.map(n => Math.min(100, Math.max(10, Number(n) || 60)));
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === 8 && parsed.every(n => typeof n === "number" && isFinite(n))) {
+            vals = parsed.map(n => Math.max(10, Math.min(100, Math.round(n))));
+          }
         }
       } catch (_) {}
 
-      const sceneBar = document.getElementById('scenarioBar');
-      const bookGrid = document.getElementById('bookGrid');
-      const sliderGrid = document.getElementById('sliderGrid');
-      const canvas = document.getElementById('radar');
+      const scenarioRow = document.getElementById("scenarioRow");
+      const presetRow = document.getElementById("presetRow");
+      const bookRow = document.getElementById("bookRow");
+      const sliderRow = document.getElementById("sliderRow");
+      const statusBar = document.getElementById("statusBar");
+      const canvas = document.getElementById("radar");
 
-      function persist() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(values)); } catch (_) {}
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(vals)); } catch (_) {}
       }
 
-      function syncSceneButtons() {
-        sceneBar.querySelectorAll('.scene-btn:not(.random)').forEach((el, i) => {
-          el.classList.toggle('active', i === activeSceneIdx);
+      function renderControls() {
+        scenarioRow.innerHTML = "";
+        SCENARIOS.forEach((sc, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = sc.label;
+          b.className = idx === activeScenario ? "active" : "";
+          b.addEventListener("click", () => {
+            activeScenario = idx;
+            activeBook = sc.book;
+            vals = sc.vals.slice();
+            save();
+            updateAll("Matched scenario: " + sc.label);
+          });
+          scenarioRow.appendChild(b);
         });
-      }
+        const rand = document.createElement("button");
+        rand.type = "button";
+        rand.className = "alt";
+        rand.textContent = "Surprise";
+        rand.addEventListener("click", () => {
+          const idx = Math.floor(Math.random() * SCENARIOS.length);
+          activeScenario = idx;
+          activeBook = SCENARIOS[idx].book;
+          vals = SCENARIOS[idx].vals.slice();
+          save();
+          updateAll("Random scenario: " + SCENARIOS[idx].label);
+        });
+        scenarioRow.appendChild(rand);
 
-      function syncSliders() {
-        values.forEach((v, i) => {
-          const sl = document.getElementById('sl' + i);
-          const lbl = document.getElementById('val' + i);
-          if (sl) sl.value = String(v);
-          if (lbl) lbl.textContent = v + '%';
+        presetRow.innerHTML = "";
+        Object.keys(PRESETS).forEach(name => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = name;
+          b.addEventListener("click", () => {
+            activeScenario = -1;
+            vals = PRESETS[name].slice();
+            save();
+            updateAll("Applied preset: " + name);
+          });
+          presetRow.appendChild(b);
+        });
+
+        bookRow.innerHTML = "";
+        BOOKS.forEach((bk, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "book-card" + (idx === activeBook ? " active" : "");
+          b.innerHTML = `<span class="k">0${idx + 1} · ${bk.short}</span><span class="t">${bk.title}</span><span class="a">${bk.author}</span>`;
+          b.addEventListener("click", () => {
+            activeBook = idx;
+            activeScenario = -1;
+            updateAll("Lens: " + bk.short);
+          });
+          bookRow.appendChild(b);
+        });
+
+        sliderRow.innerHTML = "";
+        BOOKS.forEach((bk, idx) => {
+          const wrap = document.createElement("div");
+          wrap.className = "slider";
+          wrap.innerHTML = `<label><span>${bk.short}</span><strong>${vals[idx]}%</strong></label><input type="range" min="10" max="100" value="${vals[idx]}" />`;
+          const inp = wrap.querySelector("input");
+          const strong = wrap.querySelector("strong");
+          inp.addEventListener("input", () => {
+            vals[idx] = Number(inp.value);
+            strong.textContent = vals[idx] + "%";
+            save();
+            drawRadar();
+          });
+          sliderRow.appendChild(wrap);
         });
       }
 
       function renderDetails() {
-        const b = BOOKS[activeIdx];
-        document.getElementById('bTitle').textContent = b.title;
-        document.getElementById('bAuthor').textContent = 'By ' + b.author;
-        document.getElementById('bTheme').textContent = b.theme;
-        document.getElementById('bLive').textContent = b.live;
-        document.getElementById('bDo').textContent = b.doThis;
-        document.getElementById('bDont').textContent = b.avoid;
-        document.getElementById('bPsych').textContent = b.psych;
-        document.getElementById('bBoundary').textContent = b.boundary;
+        const bk = BOOKS[activeBook];
+        document.getElementById("activeTitle").textContent = bk.title;
+        document.getElementById("activeAuthor").textContent = bk.author;
+        document.getElementById("activeNote").textContent = activeScenario >= 0 ? SCENARIOS[activeScenario].note : "Manual lens selected.";
+        document.getElementById("pLive").textContent = bk.live;
+        document.getElementById("pDo").textContent = bk.doIt;
+        document.getElementById("pAvoid").textContent = bk.avoid;
+        document.getElementById("pInsight").textContent = bk.insight;
+        document.getElementById("pBoundary").textContent = bk.boundary;
       }
 
       function drawRadar() {
         if (!canvas || !canvas.getContext) return;
-        const rect = canvas.getBoundingClientRect();
-        const cssW = Math.max(260, Math.floor(rect.width || 420));
-        const cssH = Math.max(240, Math.floor(rect.height || 310));
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2 + 4;
+        const r = Math.min(w, h) * 0.32;
 
-        if (canvas.width !== cssW * dpr || canvas.height !== cssH * dpr) {
-          canvas.width = cssW * dpr;
-          canvas.height = cssH * dpr;
-        }
-
-        const ctx = canvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, cssW, cssH);
-
-        const cx = cssW / 2;
-        const cy = cssH / 2 + 4;
-        const r = Math.max(58, Math.min(cssW, cssH) * 0.31);
-
-        ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = "rgba(154,167,194,0.22)";
         ctx.lineWidth = 1;
         for (let ring = 1; ring <= 4; ring++) {
           ctx.beginPath();
@@ -470,491 +380,13 @@
         }
 
         const n = BOOKS.length;
-        ctx.font = '600 11px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
+        ctx.font = "600 11px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
 
-        BOOKS.forEach((b, i) => {
+        for (let i = 0; i < n; i++) {
           const a = -Math.PI / 2 + (i * Math.PI * 2) / n;
-          ctx.strokeStyle = 'rgba(148,163,184,0.26)<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AETHER // 8-Book Strategy &amp; Philosophy Compass</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      background: #06080f;
-      color: #f1f5f9;
-      min-height: 100vh;
-      padding: 16px;
-      display: flex;
-      justify-content: center;
-    }
-    .app {
-      width: 100%;
-      max-width: 960px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    header {
-      background: #0d121f;
-      border: 1px solid #1e293b;
-      border-radius: 18px;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    h1 { font-size: 1.2rem; color: #f8fafc; letter-spacing: 0.4px; }
-    .sub { font-size: 0.8rem; color: #94a3b8; margin-top: 3px; }
-    .badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-    .scenario-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .scene-btn {
-      background: #131a2b;
-      color: #e2e8f0;
-      border: 1px solid #26314a;
-      border-radius: 999px;
-      padding: 8px 13px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .scene-btn:hover { border-color: #38bdf8; }
-    .scene-btn.active {
-      border-color: #a78bfa;
-      background: rgba(139, 92, 246, 0.22);
-      color: #fff;
-    }
-    .scene-btn.random {
-      border-style: dashed;
-      border-color: #fbbf24;
-      color: #fcd34d;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: #0d121f;
-      border: 1px solid #1e293b;
-      border-radius: 18px;
-      padding: 16px;
-    }
-    .card h2 {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-    }
-    canvas {
-      width: 100%;
-      height: 310px;
-      background: #080b14;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      display: block;
-    }
-    .book-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    @media (max-width: 520px) { .book-grid { grid-template-columns: 1fr; } }
-    .book-btn {
-      background: #131a2b;
-      color: #cbd5e1;
-      border: 1px solid #26314a;
-      border-radius: 12px;
-      padding: 10px 12px;
-      text-align: left;
-      cursor: pointer;
-      transition: transform 0.12s, border-color 0.15s;
-    }
-    .book-btn:hover { border-color: #60a5fa; }
-    .book-btn.active {
-      border-color: var(--c, #38bdf8);
-      background: rgba(56, 189, 248, 0.14);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-    .book-btn .num { font-size: 0.66rem; color: var(--c, #7dd3fc); font-weight: 800; letter-spacing: 0.6px; }
-    .book-btn .title { font-size: 0.82rem; font-weight: 700; margin: 2px 0; line-height: 1.25; }
-    .book-btn .author { font-size: 0.72rem; color: #94a3b8; }
-
-    .sliders {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px 16px;
-      margin-top: 8px;
-    }
-    .s-row label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      color: #cbd5e1;
-      margin-bottom: 3px;
-      font-weight: 600;
-    }
-    input[type="range"] { width: 100%; accent-color: #38bdf8; }
-
-    .banner {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(139, 92, 246, 0.12));
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .banner-title { font-size: 1.1rem; font-weight: 800; color: #fff; }
-    .banner-author { font-size: 0.8rem; color: #93c5fd; font-weight: 600; }
-    .scene-note {
-      font-size: 0.82rem;
-      color: #e2e8f0;
-      background: #080b14;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-    }
-    .readout-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-    }
-    .box {
-      background: #080b14;
-      border: 1px solid #1e293b;
-      border-left: 3px solid var(--c, #38bdf8);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .box-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--c, #7dd3fc);
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .box-text { font-size: 0.86rem; line-height: 1.5; color: #e2e8f0; }
-
-    .boundary-box {
-      margin-top: 12px;
-      background: rgba(251, 191, 36, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .boundary-box .box-label { color: #fcd34d; }
-    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .pill {
-      background: #131a2b;
-      border: 1px solid #26314a;
-      color: #e2e8f0;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .pill:hover { border-color: #a78bfa; }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <header>
-      <div>
-        <h1>8-Book Strategy &amp; Philosophy Compass</h1>
-        <div class="sub">Human nature, empirical boundaries, power, persuasion, and how to live with clarity.</div>
-      </div>
-      <span class="badge">SCENARIO MATCHER + RADAR</span>
-    </header>
-
-    <div class="card">
-      <h2>Scenario Matcher — Pick What You Face Right Now</h2>
-      <div class="scenario-bar" id="scenarioBar"></div>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <h2>Philosophical Radar Map</h2>
-        <canvas id="radar"></canvas>
-        <div class="preset-row">
-          <button type="button" class="pill" data-preset="balanced">Balanced Life</button>
-          <button type="button" class="pill" data-preset="observer">Cold Observer</button>
-          <button type="button" class="pill" data-preset="leader">Statecraft Leader</button>
-          <button type="button" class="pill" data-preset="free">Inner Freedom</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Choose a Book Lens (1–8)</h2>
-        <div class="book-grid" id="bookGrid"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="banner">
-        <div>
-          <div class="banner-title" id="bTitle"></div>
-          <div class="banner-author" id="bAuthor"></div>
-        </div>
-        <div class="badge" id="bTheme"></div>
-      </div>
-
-      <div class="scene-note" id="sceneNote">Active lens: Manual selection — pick a scenario above to match a real-world situation.</div>
-
-      <div class="readout-grid">
-        <div class="box" style="--c:#38bdf8">
-          <div class="box-label">How to Live in This World</div>
-          <div class="box-text" id="bLive"></div>
-        </div>
-        <div class="box" style="--c:#34d399">
-          <div class="box-label">What You Should Do</div>
-          <div class="box-text" id="bDo"></div>
-        </div>
-        <div class="box" style="--c:#fb7185">
-          <div class="box-label">What You Should Not Do</div>
-          <div class="box-text" id="bDont"></div>
-        </div>
-        <div class="box" style="--c:#a78bfa">
-          <div class="box-label">Core Psychological Insight</div>
-          <div class="box-text" id="bPsych"></div>
-        </div>
-      </div>
-
-      <div class="boundary-box">
-        <div class="box-label">Empirical Boundary (What Can Actually Be Known vs. Assumed)</div>
-        <div class="box-text" id="bBoundary"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Calibrate Your 8-Axis Balance</h2>
-      <div class="sliders" id="sliderGrid"></div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const STORAGE_KEY = 'eight_books_radar_v2';
-
-      const BOOKS = [
-        {
-          id: 'psycho', short: 'Red Flags', num: 'BOOK 01', color: '#fb7185',
-          title: 'Talking with Psychopaths and Savages Beyond Evil',
-          author: 'Christopher Berry-Dee',
-          theme: 'Threat Awareness',
-          live: 'Recognize that extreme manipulation often hides behind charm, calm voices, and manufactured victimhood.',
-          doThis: 'Verify repeated actions over time instead of trusting smooth promises or emotional stories.',
-          avoid: 'Do not assume everyone shares your conscience, empathy, or sense of fairness.',
-          psych: 'Pattern consistency reveals character far faster than first impressions.',
-          boundary: 'You cannot diagnose someone’s brain from a single glance or conversation. Empirical boundary: judge observable behavior, broken promises, and boundary violations—not labels.'
-        },
-        {
-          id: 'persuasion', short: 'Persuasion', num: 'BOOK 02', color: '#fbbf24',
-          title: 'The Art of Persuasion',
-          author: 'Bob Burg',
-          theme: 'Ethical Influence',
-          live: 'Lasting influence comes from making the other person feel respected, understood, and genuinely helped.',
-          doThis: 'Listen first, frame proposals around shared benefit, and keep your word every single time.',
-          avoid: 'Do not pressure people with tricks—short-term compliance breeds long-term resentment.',
-          psych: 'People say yes when they feel safe and aligned with their own goals.',
-          boundary: 'Persuasion is never mind control. Empirical boundary: you can shape clarity and trust, but another person’s free choice always remains outside your direct control.'
-        },
-        {
-          id: 'nature', short: 'Human Nature', num: 'BOOK 03', color: '#38bdf8',
-          title: 'The Laws of Human Nature',
-          author: 'Robert Greene',
-          theme: 'Self & Social Awareness',
-          live: 'Look beneath surface anger or pride—most reactions come from insecurity, fear, or a need to feel important.',
-          doThis: 'Step back from your own ego before judging others; notice patterns across moods and situations.',
-          avoid: 'Do not take every outburst personally or assume people always act purely logically.',
-          psych: 'Emotional triggers act like magnifying glasses for hidden motives.',
-          boundary: 'You can observe patterns, never read minds with 100% certainty. Empirical boundary: treat your hypotheses about motives as testable guesses, not absolute facts.'
-        },
-        {
-          id: 'courage', short: 'Disliked', num: 'BOOK 04', color: '#34d399',
-          title: 'The Courage to Be Disliked',
-          author: 'Ichiro Kishimi & Fumitake Koga',
-          theme: 'Inner Freedom',
-          live: 'Separate your tasks from other people’s tasks—how they judge you is their task, not yours.',
-          doThis: 'Choose your actions by your own values and live in the present moment without begging for approval.',
-          avoid: 'Do not trap yourself in past labels or shrink your goals just to keep everyone comfortable.',
-          psych: 'Fear of disapproval silently controls far more decisions than external force does.',
-          boundary: 'Empirical boundary: you own your choices, honesty, and effort; you do not own other people’s opinions, gossip, or approval.'
-        },
-        {
-          id: 'power', short: '48 Laws', num: 'BOOK 05', color: '#a78bfa',
-          title: 'The 48 Laws of Power',
-          author: 'Robert Greene',
-          theme: 'Strategic Leverage',
-          live: 'Power dynamics exist in every room—learn to read leverage calmly so you are neither naive nor reckless.',
-          doThis: 'Speak deliberately, keep plans quiet until ready, and build real competence that speaks for itself.',
-          avoid: 'Do not brag early, react impulsively to bait, or make enemies over trivial pride.',
-          psych: 'Silence and restraint create space for others to reveal what they truly want.',
-          boundary: 'Power without ethics collapses into isolation. Empirical boundary: measure strategy by whether it builds durable trust and capability, not just temporary control.'
-        },
-        {
-          id: 'war', short: 'Art of War', num: 'BOOK 06', color: '#60a5fa',
-          title: 'The Art of War',
-          author: 'Sun Tzu',
-          theme: 'Tactical Clarity',
-          live: 'The highest skill is winning before a conflict even begins—through preparation, timing, and positioning.',
-          doThis: 'Know your strengths, know the terrain, and conserve energy for battles that actually matter.',
-          avoid: 'Do not fight out of anger or jump into contests where the timing is stacked against you.',
-          psych: 'Calm preparation outperforms frantic effort almost every time.',
-          boundary: 'Strategy depends on real information. Empirical boundary: separate verified facts on the ground from wishful thinking or rumors.'
-        },
-        {
-          id: 'chanakya', short: 'Chanakya', num: 'BOOK 07', color: '#f59e0b',
-          title: 'Chanakya Niti',
-          author: 'Chanakya (Kautilya)',
-          theme: 'Pragmatic Wisdom',
-          live: 'Balance sharp worldly realism with discipline, loyal alliances, and continuous self-improvement.',
-          doThis: 'Keep your true intentions guarded, choose wise company, and test friendships in tough moments.',
-          avoid: 'Do not share secrets carelessly or trust flattery without seeing real loyalty.',
-          psych: 'Prudence protects good intentions from being exploited.',
-          boundary: 'Empirical boundary: wisdom means testing claims against results and character over time—never blind cynicism and never blind trust.'
-        },
-        {
-          id: 'prince', short: 'The Prince', num: 'BOOK 08', color: '#c084fc',
-          title: 'The Prince',
-          author: 'Niccolò Machiavelli',
-          theme: 'Realpolitik & Leadership',
-          live: 'See the world as it actually operates—not only as you wish it to be—while leading decisively under pressure.',
-          doThis: 'Build systems that hold together even when luck turns, and earn respect through reliability and firmness.',
-          avoid: 'Do not rely solely on luck, empty promises, or hoping everyone else will always play fair.',
-          psych: 'Stability comes from clear rules, fair accountability, and steady resolve.',
-          boundary: 'Empirical boundary: realpolitik describes power under uncertainty; it does not excuse cruelty. Durable leadership pairs realism with legitimacy.'
-        }
-      ];
-
-      const SCENARIOS = [
-        { label: 'Two-faced friend', bookIdx: 0, note: 'Scenario: Someone flatters you to your face while shifting stories behind your back.', vals: [94, 42, 85, 76, 78, 82, 88, 70] },
-        { label: 'Win people over', bookIdx: 1, note: 'Scenario: You need genuine buy-in from teammates, judges, or collaborators.', vals: [52, 96, 78, 74, 68, 72, 75, 64] },
-        { label: 'Decode hidden ego', bookIdx: 2, note: 'Scenario: Someone’s reaction feels disproportionate and you want to read the subtext.', vals: [76, 70, 96, 80, 75, 80, 82, 68] },
-        { label: 'Calm under criticism', bookIdx: 3, note: 'Scenario: Public judgment or harsh feedback is hitting your confidence.', vals: [48, 68, 82, 98, 52, 74, 70, 50] },
-        { label: 'Protect leverage', bookIdx: 4, note: 'Scenario: A room is competitive and you must not reveal your next move too early.', vals: [78, 62, 80, 72, 96, 88, 86, 84] },
-        { label: 'Bad timing / ambush', bookIdx: 5, note: 'Scenario: You are pressured into an argument or rushed deadline with poor prep.', vals: [72, 58, 84, 78, 82, 98, 85, 80] },
-        { label: 'Test loyalty', bookIdx: 6, note: 'Scenario: You are deciding who to trust with plans, money, or leadership.', vals: [84, 66, 86, 76, 84, 86, 98, 82] },
-        { label: 'Lead in a crisis', bookIdx: 7, note: 'Scenario: Rules are breaking down and people look to you for decisive stability.', vals: [76, 72, 82, 74, 88, 92, 88, 98] }
-      ];
-
-      const PRESETS = {
-        balanced: [60, 75, 75, 75, 65, 75, 72, 65],
-        observer: [85, 50, 92, 70, 80, 85, 88, 78],
-        leader: [65, 85, 80, 68, 82, 90, 86, 88],
-        free: [50, 70, 80, 95, 45, 68, 65, 45]
-      };
-
-      let activeIdx = 0;
-      let activeSceneIdx = -1;
-      let values = [55, 70, 75, 72, 65, 78, 70, 60];
-
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        if (Array.isArray(saved) && saved.length === 8) {
-          values = saved.map(n => Math.min(100, Math.max(10, Number(n) || 60)));
-        }
-      } catch (_) {}
-
-      const sceneBar = document.getElementById('scenarioBar');
-      const bookGrid = document.getElementById('bookGrid');
-      const sliderGrid = document.getElementById('sliderGrid');
-      const canvas = document.getElementById('radar');
-
-      function persist() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(values)); } catch (_) {}
-      }
-
-      function syncSceneButtons() {
-        sceneBar.querySelectorAll('.scene-btn:not(.random)').forEach((el, i) => {
-          el.classList.toggle('active', i === activeSceneIdx);
-        });
-      }
-
-      function syncSliders() {
-        values.forEach((v, i) => {
-          const sl = document.getElementById('sl' + i);
-          const lbl = document.getElementById('val' + i);
-          if (sl) sl.value = String(v);
-          if (lbl) lbl.textContent = v + '%';
-        });
-      }
-
-      function renderDetails() {
-        const b = BOOKS[activeIdx];
-        document.getElementById('bTitle').textContent = b.title;
-        document.getElementById('bAuthor').textContent = 'By ' + b.author;
-        document.getElementById('bTheme').textContent = b.theme;
-        document.getElementById('bLive').textContent = b.live;
-        document.getElementById('bDo').textContent = b.doThis;
-        document.getElementById('bDont').textContent = b.avoid;
-        document.getElementById('bPsych').textContent = b.psych;
-        document.getElementById('bBoundary').textContent = b.boundary;
-      }
-
-      function drawRadar() {
-        if (!canvas || !canvas.getContext) return;
-        const rect = canvas.getBoundingClientRect();
-        const cssW = Math.max(260, Math.floor(rect.width || 420));
-        const cssH = Math.max(240, Math.floor(rect.height || 310));
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-        if (canvas.width !== cssW * dpr || canvas.height !== cssH * dpr) {
-          canvas.width = cssW * dpr;
-          canvas.height = cssH * dpr;
-        }
-
-        const ctx = canvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, cssW, cssH);
-
-        const cx = cssW / 2;
-        const cy = cssH / 2 + 4;
-        const r = Math.max(58, Math.min(cssW, cssH) * 0.31);
-
-        ctx.strokeStyle = 'rgba(148,163,184,0.22)';
-        ctx.lineWidth = 1;
-        for (let ring = 1; ring <= 4; ring++) {
-          ctx.beginPath();
-          ctx.arc(cx, cy, (r * ring) / 4, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        const n = BOOKS.length;
-        ctx.font = '600 11px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        BOOKS.forEach((b, i) => {
-          const a = -Math.PI / 2 + (i * Math.PI * 2) / n;
-          ctx.strokeStyle = 'rgba(148,163,184,0.26)';
+          ctx.strokeStyle = "rgba(154,167,194,0.25)";
           ctx.beginPath();
           ctx.moveTo(cx, cy);
           ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
@@ -962,150 +394,35 @@
 
           const lx = cx + Math.cos(a) * (r + 24);
           const ly = cy + Math.sin(a) * (r + 18);
-          ctx.fillStyle = i === activeIdx ? b.color : '#cbd5e1';
-          ctx.fillText(b.short, lx, ly);
-        });
+          ctx.fillStyle = i === activeBook ? "#5eead4" : "#cbd5e1";
+          ctx.fillText(BOOKS[i].short, lx, ly);
+        }
 
         ctx.beginPath();
-        values.forEach((v, i) => {
+        for (let i = 0; i < n; i++) {
           const a = -Math.PI / 2 + (i * Math.PI * 2) / n;
-          const d = (v / 100) * r;
+          const d = (vals[i] / 100) * r;
           const x = cx + Math.cos(a) * d;
           const y = cy + Math.sin(a) * d;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        });
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
         ctx.closePath();
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.24)';
+        ctx.fillStyle = "rgba(94, 234, 212, 0.22)";
         ctx.fill();
-        ctx.strokeStyle = '#38bdf8';
+        ctx.strokeStyle = "#5eead4";
         ctx.lineWidth = 2;
         ctx.stroke();
-
-        values.forEach((v, i) => {
-          const a = -Math.PI / 2 + (i * Math.PI * 2) / n;
-          const d = (v / 100) * r;
-          ctx.beginPath();
-          ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, i === activeIdx ? 6 : 4, 0, Math.PI * 2);
-          ctx.fillStyle = BOOKS[i].color;
-          ctx.fill();
-        });
       }
 
-      function selectBook(i, clearScenario) {
-        activeIdx = i;
-        if (clearScenario) {
-          activeSceneIdx = -1;
-          syncSceneButtons();
-          document.getElementById('sceneNote').textContent =
-            'Active lens: Manual selection — pick a scenario above to match a real-world situation.';
-        }
-        bookGrid.querySelectorAll('.book-btn').forEach((el, idx) => el.classList.toggle('active', idx === i));
+      function updateAll(msg) {
+        renderControls();
         renderDetails();
         drawRadar();
+        if (msg) statusBar.textContent = msg;
       }
 
-      function applyScenario(idx) {
-        const sc = SCENARIOS[idx];
-        if (!sc) return;
-        activeSceneIdx = idx;
-        syncSceneButtons();
-        values = sc.vals.slice();
-        syncSliders();
-        persist();
-        selectBook(sc.bookIdx, false);
-        document.getElementById('sceneNote').textContent = sc.note;
-      }
-
-      function applyPreset(name) {
-        const preset = PRESETS[name];
-        if (!preset) return;
-        activeSceneIdx = -1;
-        syncSceneButtons();
-        values = preset.slice();
-        syncSliders();
-        persist();
-        document.getElementById('sceneNote').textContent = 'Preset applied: ' + name + ' balance.';
-        drawRadar();
-      }
-
-      // Build Scenarios
-      SCENARIOS.forEach((sc, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'scene-btn';
-        btn.textContent = sc.label;
-        btn.addEventListener('click', () => applyScenario(idx));
-        sceneBar.appendChild(btn);
-      });
-
-      const randBtn = document.createElement('button');
-      randBtn.type = 'button';
-      randBtn.className = 'scene-btn random';
-      randBtn.textContent = 'Surprise Scenario';
-      randBtn.addEventListener('click', () => applyScenario(Math.floor(Math.random() * SCENARIOS.length)));
-      sceneBar.appendChild(randBtn);
-
-      // Build Books + Sliders
-      BOOKS.forEach((b, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'book-btn' + (i === 0 ? ' active' : '');
-        btn.style.setProperty('--c', b.color);
-
-        const numEl = document.createElement('div');
-        numEl.className = 'num';
-        numEl.textContent = b.num;
-
-        const titleEl = document.createElement('div');
-        titleEl.className = 'title';
-        titleEl.textContent = b.title;
-
-        const authorEl = document.createElement('div');
-        authorEl.className = 'author';
-        authorEl.textContent = b.author;
-
-        btn.append(numEl, titleEl, authorEl);
-        btn.addEventListener('click', () => selectBook(i, true));
-        bookGrid.appendChild(btn);
-
-        const row = document.createElement('div');
-        row.className = 's-row';
-
-        const label = document.createElement('label');
-        const nameSpan = document.createElement('span');
-        nameSpan.textContent = b.short;
-        const valSpan = document.createElement('span');
-        valSpan.id = 'val' + i;
-        valSpan.textContent = values[i] + '%';
-        label.append(nameSpan, valSpan);
-
-        const input = document.createElement('input');
-        input.type = 'range';
-        input.min = '10';
-        input.max = '100';
-        input.value = String(values[i]);
-        input.id = 'sl' + i;
-        input.addEventListener('input', (e) => {
-          values[i] = Number(e.target.value);
-          valSpan.textContent = values[i] + '%';
-          persist();
-          drawRadar();
-        });
-
-        row.append(label, input);
-        sliderGrid.appendChild(row);
-      });
-
-      // Wire Presets
-      document.querySelectorAll('[data-preset]').forEach(btn => {
-        btn.addEventListener('click', () => applyPreset(btn.getAttribute('data-preset')));
-      });
-
-      window.addEventListener('resize', drawRadar);
-      renderDetails();
-      drawRadar();
-      requestAnimationFrame(drawRadar);
+      window.addEventListener("resize", drawRadar);
+      updateAll("Loaded v3 offline-safe build.");
     })();
   </script>
 </body>
