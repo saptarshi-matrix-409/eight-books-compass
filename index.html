@@ -43,6 +43,33 @@
       color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
+    .scenario-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .scene-btn {
+      background: #131a2b;
+      color: #e2e8f0;
+      border: 1px solid #26314a;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .scene-btn:hover { border-color: #38bdf8; }
+    .scene-btn.active {
+      border-color: #a78bfa;
+      background: rgba(139, 92, 246, 0.2);
+      color: #fff;
+    }
+    .scene-btn.random {
+      border-style: dashed;
+      border-color: #fbbf24;
+      color: #fcd34d;
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -125,334 +152,4 @@
       gap: 8px;
     }
     .banner-title { font-size: 1.1rem; font-weight: 800; color: #fff; }
-    .banner-author { font-size: 0.8rem; color: #93c5fd; font-weight: 600; }
-    .readout-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-    }
-    .box {
-      background: #080b14;
-      border: 1px solid #1e293b;
-      border-left: 3px solid var(--c, #38bdf8);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .box-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--c, #7dd3fc);
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .box-text { font-size: 0.86rem; line-height: 1.5; color: #e2e8f0; }
-
-    .boundary-box {
-      margin-top: 12px;
-      background: rgba(251, 191, 36, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .boundary-box .box-label { color: #fcd34d; }
-    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .pill {
-      background: #131a2b;
-      border: 1px solid #26314a;
-      color: #e2e8f0;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .pill:hover { border-color: #a78bfa; }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <header>
-      <div>
-        <h1>8-Book Strategy &amp; Philosophy Compass</h1>
-        <div class="sub">Human nature, empirical boundaries, power, persuasion, and how to live with clarity.</div>
-      </div>
-      <span class="badge">8 LENSES · LIVE RADAR</span>
-    </header>
-
-    <div class="grid">
-      <div class="card">
-        <h2>Philosophical Radar Map</h2>
-        <canvas id="radar" width="420" height="310"></canvas>
-        <div class="preset-row">
-          <button class="pill" onclick="applyPreset('balanced')">Balanced Life</button>
-          <button class="pill" onclick="applyPreset('observer')">Cold Observer</button>
-          <button class="pill" onclick="applyPreset('leader')">Statecraft Leader</button>
-          <button class="pill" onclick="applyPreset('free')">Inner Freedom</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Choose a Book Lens (1–8)</h2>
-        <div class="book-grid" id="bookGrid"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="banner">
-        <div>
-          <div class="banner-title" id="bTitle"></div>
-          <div class="banner-author" id="bAuthor"></div>
-        </div>
-        <div class="badge" id="bTheme"></div>
-      </div>
-
-      <div class="readout-grid">
-        <div class="box" style="--c:#38bdf8">
-          <div class="box-label">How to Live in This World</div>
-          <div class="box-text" id="bLive"></div>
-        </div>
-        <div class="box" style="--c:#34d399">
-          <div class="box-label">What You Should Do</div>
-          <div class="box-text" id="bDo"></div>
-        </div>
-        <div class="box" style="--c:#fb7185">
-          <div class="box-label">What You Should Not Do</div>
-          <div class="box-text" id="bDont"></div>
-        </div>
-        <div class="box" style="--c:#a78bfa">
-          <div class="box-label">Core Psychological Insight</div>
-          <div class="box-text" id="bPsych"></div>
-        </div>
-      </div>
-
-      <div class="boundary-box">
-        <div class="box-label">Empirical Boundary (What Can Actually Be Known vs. Assumed)</div>
-        <div class="box-text" id="bBoundary"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Calibrate Your 8-Axis Balance</h2>
-      <div class="sliders" id="sliderGrid"></div>
-    </div>
-  </div>
-
-  <script>
-    const BOOKS = [
-      {
-        id: 'psycho', short: 'Red Flags', num: 'BOOK 01', color: '#fb7185',
-        title: 'Talking with Psychopaths and Savages Beyond Evil',
-        author: 'Christopher Berry-Dee',
-        theme: 'Threat Awareness',
-        live: 'Recognize that extreme manipulation often hides behind charm, calm voices, and manufactured victimhood.',
-        doThis: 'Verify repeated actions over time instead of trusting smooth promises or emotional stories.',
-        avoid: 'Do not assume everyone shares your conscience, empathy, or sense of fairness.',
-        psych: 'Pattern consistency reveals character far faster than first impressions.',
-        boundary: 'You cannot diagnose someone’s brain from a single glance or conversation. Empirical boundary: judge observable behavior, broken promises, and boundary violations—not labels.'
-      },
-      {
-        id: 'persuasion', short: 'Persuasion', num: 'BOOK 02', color: '#fbbf24',
-        title: 'The Art of Persuasion',
-        author: 'Bob Burg',
-        theme: 'Ethical Influence',
-        live: 'Lasting influence comes from making the other person feel respected, understood, and genuinely helped.',
-        doThis: 'Listen first, frame proposals around shared benefit, and keep your word every single time.',
-        avoid: 'Do not pressure people with tricks—short-term compliance breeds long-term resentment.',
-        psych: 'People say yes when they feel safe and aligned with their own goals.',
-        boundary: 'Persuasion is never mind control. Empirical boundary: you can shape clarity and trust, but another person’s free choice always remains outside your direct control.'
-      },
-      {
-        id: 'nature', short: 'Human Nature', num: 'BOOK 03', color: '#38bdf8',
-        title: 'The Laws of Human Nature',
-        author: 'Robert Greene',
-        theme: 'Self & Social Awareness',
-        live: 'Look beneath surface anger or pride—most reactions come from insecurity, fear, or a need to feel important.',
-        doThis: 'Step back from your own ego before judging others; notice patterns across moods and situations.',
-        avoid: 'Do not take every outburst personally or assume people always act purely logically.',
-        psych: 'Emotional triggers act like magnifying glasses for hidden motives.',
-        boundary: 'You can observe patterns, never read minds with 100% certainty. Empirical boundary: treat your hypotheses about motives as testable guesses, not absolute facts.'
-      },
-      {
-        id: 'courage', short: 'Disliked', num: 'BOOK 04', color: '#34d399',
-        title: 'The Courage to Be Disliked',
-        author: 'Ichiro Kishimi & Fumitake Koga',
-        theme: 'Inner Freedom',
-        live: 'Separate your tasks from other people’s tasks—how they judge you is their task, not yours.',
-        doThis: 'Choose your actions by your own values and live in the present moment without begging for approval.',
-        avoid: 'Do not trap yourself in past labels or shrink your goals just to keep everyone comfortable.',
-        psych: 'Fear of disapproval silently controls far more decisions than external force does.',
-        boundary: 'Empirical boundary: you own your choices, honesty, and effort; you do not own other people’s opinions, gossip, or approval.'
-      },
-      {
-        id: 'power', short: '48 Laws', num: 'BOOK 05', color: '#a78bfa',
-        title: 'The 48 Laws of Power',
-        author: 'Robert Greene',
-        theme: 'Strategic Leverage',
-        live: 'Power dynamics exist in every room—learn to read leverage calmly so you are neither naive nor reckless.',
-        doThis: 'Speak deliberately, keep plans quiet until ready, and build real competence that speaks for itself.',
-        avoid: 'Do not brag early, react impulsively to bait, or make enemies over trivial pride.',
-        psych: 'Silence and restraint create space for others to reveal what they truly want.',
-        boundary: 'Power without ethics collapses into isolation. Empirical boundary: measure strategy by whether it builds durable trust and capability, not just temporary control.'
-      },
-      {
-        id: 'war', short: 'Art of War', num: 'BOOK 06', color: '#60a5fa',
-        title: 'The Art of War',
-        author: 'Sun Tzu',
-        theme: 'Tactical Clarity',
-        live: 'The highest skill is winning before a conflict even begins—through preparation, timing, and positioning.',
-        doThis: 'Know your strengths, know the terrain, and conserve energy for battles that actually matter.',
-        avoid: 'Do not fight out of anger or jump into contests where the timing is stacked against you.',
-        psych: 'Calm preparation outperforms frantic effort almost every time.',
-        boundary: 'Strategy depends on real information. Empirical boundary: separate verified facts on the ground from wishful thinking or rumors.'
-      },
-      {
-        id: 'chanakya', short: 'Chanakya', num: 'BOOK 07', color: '#f59e0b',
-        title: 'Chanakya Niti',
-        author: 'Chanakya (Kautilya)',
-        theme: 'Pragmatic Wisdom',
-        live: 'Balance sharp worldly realism with discipline, loyal alliances, and continuous self-improvement.',
-        doThis: 'Keep your true intentions guarded, choose wise company, and test friendships in tough moments.',
-        avoid: 'Do not share secrets carelessly or trust flattery without seeing real loyalty.',
-        psych: 'Prudence protects good intentions from being exploited.',
-        boundary: 'Empirical boundary: wisdom means testing claims against results and character over time—never blind cynicism and never blind trust.'
-      },
-      {
-        id: 'prince', short: 'The Prince', num: 'BOOK 08', color: '#c084fc',
-        title: 'The Prince',
-        author: 'Niccolò Machiavelli',
-        theme: 'Realpolitik & Leadership',
-        live: 'See the world as it actually operates—not only as you wish it to be—while leading decisively under pressure.',
-        doThis: 'Build systems that hold together even when luck turns, and earn respect through reliability and firmness.',
-        avoid: 'Do not rely solely on luck, empty promises, or hoping everyone else will always play fair.',
-        psych: 'Stability comes from clear rules, fair accountability, and steady resolve.',
-        boundary: 'Empirical boundary: realpolitik describes power under uncertainty; it does not excuse cruelty. Durable leadership pairs realism with legitimacy.'
-      }
-    ];
-
-    let activeIdx = 0;
-    const values = [55, 70, 75, 72, 65, 78, 70, 60];
-
-    const grid = document.getElementById('bookGrid');
-    const sGrid = document.getElementById('sliderGrid');
-
-    BOOKS.forEach((b, i) => {
-      const btn = document.createElement('button');
-      btn.className = 'book-btn' + (i === 0 ? ' active' : '');
-      btn.style.setProperty('--c', b.color);
-      btn.innerHTML = `<div class="num">${b.num}</div><div class="title">${b.title}</div><div class="author">${b.author}</div>`;
-      btn.onclick = () => selectBook(i);
-      grid.appendChild(btn);
-
-      const sRow = document.createElement('div');
-      sRow.className = 's-row';
-      sRow.innerHTML = `
-        <label><span>${b.short}</span><span id="val${i}">${values[i]}%</span></label>
-        <input type="range" min="10" max="100" value="${values[i]}" id="sl${i}" oninput="updateVal(${i}, this.value)" />
-      `;
-      sGrid.appendChild(sRow);
-    });
-
-    function selectBook(i) {
-      activeIdx = i;
-      document.querySelectorAll('.book-btn').forEach((el, idx) => el.classList.toggle('active', idx === i));
-      renderDetails();
-      drawRadar();
-    }
-
-    function updateVal(i, v) {
-      values[i] = +v;
-      document.getElementById(`val${i}`).textContent = `${v}%`;
-      drawRadar();
-    }
-
-    function applyPreset(name) {
-      const map = {
-        balanced: [60, 75, 75, 75, 65, 75, 72, 65],
-        observer: [85, 50, 92, 70, 80, 85, 88, 78],
-        leader: [65, 85, 80, 68, 82, 90, 86, 88],
-        free: [50, 70, 80, 95, 45, 68, 65, 45]
-      };
-      map[name].forEach((v, i) => {
-        values[i] = v;
-        document.getElementById(`sl${i}`).value = v;
-        document.getElementById(`val${i}`).textContent = `${v}%`;
-      });
-      drawRadar();
-    }
-
-    function renderDetails() {
-      const b = BOOKS[activeIdx];
-      document.getElementById('bTitle').textContent = b.title;
-      document.getElementById('bAuthor').textContent = `By ${b.author}`;
-      document.getElementById('bTheme').textContent = b.theme;
-      document.getElementById('bLive').textContent = b.live;
-      document.getElementById('bDo').textContent = b.doThis;
-      document.getElementById('bDont').textContent = b.avoid;
-      document.getElementById('bPsych').textContent = b.psych;
-      document.getElementById('bBoundary').textContent = b.boundary;
-    }
-
-    function drawRadar() {
-      const canvas = document.getElementById('radar');
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width, h = canvas.height;
-      const cx = w / 2, cy = h / 2, r = 104;
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.strokeStyle = 'rgba(148,163,184,0.18)';
-      ctx.lineWidth = 1;
-      for (let ring = 1; ring <= 4; ring++) {
-        ctx.beginPath();
-        ctx.arc(cx, cy, (r * ring) / 4, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      const n = BOOKS.length;
-      ctx.font = '600 11px system-ui, sans-serif';
-      BOOKS.forEach((b, i) => {
-        const a = -Math.PI / 2 + (i * Math.PI * 2) / n;
-        ctx.strokeStyle = 'rgba(148,163,184,0.22)';
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
-        ctx.stroke();
-
-        const lx = cx + Math.cos(a) * (r + 28);
-        const ly = cy + Math.sin(a) * (r + 22);
-        ctx.fillStyle = i === activeIdx ? b.color : '#94a3b8';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(b.short, lx, ly);
-      });
-
-      ctx.beginPath();
-      values.forEach((v, i) => {
-        const a = -Math.PI / 2 + (i * Math.PI * 2) / n;
-        const d = (v / 100) * r;
-        const x = cx + Math.cos(a) * d;
-        const y = cy + Math.sin(a) * d;
-        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-      });
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
-      ctx.fill();
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      values.forEach((v, i) => {
-        const a = -Math.PI / 2 + (i * Math.PI * 2) / n;
-        const d = (v / 100) * r;
-        ctx.beginPath();
-        ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, i === activeIdx ? 6 : 4, 0, Math.PI * 2);
-        ctx.fillStyle = BOOKS[i].color;
-        ctx.fill();
-      });
-    }
-
-    renderDetails();
-    drawRadar();
-  </script>
-</body>
-</html>
+    .banner-author { font-size: 0.8rem;
